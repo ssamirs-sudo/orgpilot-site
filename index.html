@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrgPilot: admin and developer toolkit for Salesforce</title>
+<meta name="description" content="Free Chrome extension for Salesforce admins and developers: SOQL query, data export and import, org compare, debug logs and permissions.">
+<link rel="canonical" href="https://ssamirs-sudo.github.io/orgpilot-site/">
+<link rel="icon" href="images/logo.png">
+<meta property="og:title" content="OrgPilot: admin and developer toolkit for Salesforce">
+<meta property="og:description" content="Query, compare and debug your Salesforce orgs from one workspace.">
+<meta property="og:image" content="https://ssamirs-sudo.github.io/orgpilot-site/images/share.png">
+<style>
+:root{--bg:#fff;--tx:#1d1d1f;--mut:#5f5f66;--line:#e3e3e8;--link:#0066cc}
+@media(prefers-color-scheme:dark){:root{--bg:#161617;--tx:#f5f5f7;--mut:#a1a1a6;--line:#333336;--link:#4aa3ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,footer{max-width:1000px;margin:0 auto;padding:0 24px}
+a{color:var(--link)}
+.top{padding-top:72px}
+.logo{width:72px;height:72px;border-radius:16px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.03em;margin:20px 0 16px;max-width:15em;text-wrap:balance}
+.lead{font-size:20px;color:var(--mut);max-width:36em;margin:0 0 12px}
+img.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+section{padding-top:64px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
+section p{color:var(--mut);max-width:40em;margin:0 0 24px}
+footer{margin-top:72px;padding-top:24px;padding-bottom:56px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer nav{display:flex;gap:24px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<img class="logo" src="images/logo.png" alt="OrgPilot logo">
+<h1>One workspace for all your Salesforce orgs</h1>
+<p class="lead">OrgPilot is a free Chrome extension for Salesforce admins and developers. Query data, compare orgs, explain access and read debug logs without jumping between setup pages.</p>
+<p class="lead">Coming soon to the Chrome Web Store.</p>
+</div>
+<section>
+<h2>Query, export and import data</h2>
+<p>Write SOQL with autocomplete, edit records in the results, and export to Excel, CSV or JSON. Imports are checked first, backed up, and can be undone.</p>
+<img class="shot" src="images/query.png" width="1280" height="800" alt="A SOQL query and its results table in OrgPilot">
+</section>
+<section>
+<h2>Compare orgs before you deploy</h2>
+<p>See what differs between two orgs, what is missing in the target and what a deployment would overwrite, then build package.xml.</p>
+<img class="shot" src="images/org-compare.png" width="1280" height="800" loading="lazy" alt="Org Compare showing deployment risks between two orgs">
+</section>
+<section>
+<h2>See everything about a record</h2>
+<p>Record X-Ray shows every field, the change history, related records, automation and access.</p>
+<img class="shot" src="images/record-xray.png" width="1280" height="800" loading="lazy" alt="Record X-Ray showing the fields and history of an account">
+</section>
+<section>
+<h2>Your data stays with you</h2>
+<p>OrgPilot has no server, no analytics and no ads. Your data goes only to your own Salesforce org, and settings and history stay in your browser. Read the <a href="privacy-policy.html">privacy policy</a>.</p>
+</section>
+</main>
+<footer>
+<nav><a href="privacy-policy.html">Privacy policy</a><a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Support</a></nav>
+© 2026 Saurabh Samir. OrgPilot is not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.
+</footer>
+</body>
+</html>
