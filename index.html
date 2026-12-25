@@ -42,16 +42,17 @@ dl{margin:0}dt{font-weight:650}dd{margin:2px 0 16px;color:var(--mut);font-size:1
 .pops{display:grid;grid-template-columns:minmax(0,1fr) 300px 300px;gap:40px;align-items:start}.pops figure{margin:0}.pops img{border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px #1c1f4a22}figcaption{color:var(--mut);font-size:15px;margin-top:14px}
 ol{padding-left:22px;margin:0}ol li{margin:0 0 14px;padding-left:6px}
 .tg{columns:3;column-gap:44px}.tg div{break-inside:avoid;margin-bottom:32px}.tg h3{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}.tg ul{list-style:none;padding:0;margin:0}.tg li{margin-bottom:11px;line-height:1.4}.tg li span:not(.new){display:block;color:var(--mut);font-size:15px}.tg .new{font-size:11.5px;padding:0 7px;margin-left:6px}
+.ab{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.cd{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card)}.cd h3,.wn h3{font-size:20px}.cd p{margin:0 0 12px;color:var(--mut);font-size:16px}.cd ul,.wn ul{margin:0;padding-left:19px;color:var(--mut);font-size:16px}.cd li,.wn li{margin-bottom:8px}.wn{margin-top:44px}.wn ul{columns:2;column-gap:44px}.wn li{break-inside:avoid}.wn b{color:var(--tx)}
 details{border-top:1px solid var(--line);padding:18px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{font-weight:620;cursor:pointer;font-size:18px}details p{margin:10px 0 0;color:var(--mut);max-width:42em}
 .end{text-align:center}.end .sub{margin:0 auto 28px}
 footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mut);font-size:14.5px}footer nav{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:12px}
-@media(max-width:900px){.nav a:not(.br):not(.btn){display:none}.two,.fr,.fr:nth-child(odd),.pops{grid-template-columns:1fr;gap:26px}.fr:nth-child(odd) .shot{order:0}.fr{padding:30px 0}.pops figure{max-width:340px}.tg{columns:1}section{padding:60px 0}.hero{padding-top:48px}}
+@media(max-width:900px){.nav a:not(.br):not(.btn){display:none}.two,.fr,.fr:nth-child(odd),.pops{grid-template-columns:1fr;gap:26px}.fr:nth-child(odd) .shot{order:0}.fr{padding:30px 0}.pops figure{max-width:340px}.tg{columns:1}.ab{grid-template-columns:1fr}.wn ul{columns:1}section{padding:60px 0}.hero{padding-top:48px}}
 @media(max-width:480px){.hero .alt{display:block;margin:18px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="w"><a class="br" href="#top"><img src="images/logo.png" width="32" height="32" alt="">OrgPilot</a><a href="#side-bar">Side bar</a><a href="#logins">Logins</a><a href="#features">Features</a><a href="#tools">All tools</a><a href="#questions">Questions</a><a class="btn" href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add to Chrome</a></div></header>
+<header class="nav"><div class="w"><a class="br" href="#top"><img src="images/logo.png" width="32" height="32" alt="">OrgPilot</a><a href="#side-bar">Side bar</a><a href="#logins">Logins</a><a href="#features">Features</a><a href="#tools">All tools</a><a href="#about">About</a><a href="#questions">Questions</a><a class="btn" href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add to Chrome</a></div></header>
 <main id="top">
 <div class="hero"><div class="w">
 <h1>One workspace for all your Salesforce orgs</h1>
@@ -87,12 +88,20 @@ footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mut);fon
 <div><h2>Your data stays with you</h2><p class="sub" style="margin:0">OrgPilot has no server, no analytics and no ads. Your data goes only to your own Salesforce org, and settings, history and backups stay in your browser. You see how your data is used and agree before anything starts. Read the <a href="privacy-policy.html">privacy policy</a>.</p></div>
 <div><h2>Get started</h2><ol><li><a href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add OrgPilot to Chrome</a>.</li><li>Read the data notice and agree.</li><li>Log in to a Salesforce org, or explore the built-in demo org.</li><li>Press Alt+Shift+O to open the workspace.</li></ol></div>
 </div></section>
+<section id="about"><div class="w">
+<h2>About OrgPilot</h2>
+<p class="sub">Salesforce admins and developers spend much of the day moving between setup pages, query tools, spreadsheets and logs. OrgPilot puts that work in one place, inside Chrome.</p>
+<div class="ab"><div class="cd"><h3>The developer</h3><p>OrgPilot is designed and built by <b>Saurabh Samir</b> as an independent product. It is not made by Salesforce.</p><p><a href="https://github.com/ssamirs-sudo">Saurabh Samir on GitHub</a></p></div>
+<div class="cd"><h3>How it is built</h3><ul><li>Uses the official Salesforce APIs with your own login and permissions</li><li>Runs only on Salesforce pages and in its own workspace tab</li><li>Loads no code from other servers</li><li>Has access only to Salesforce domains</li></ul></div>
+<div class="cd"><h3>Help and feedback</h3><p>Found a problem or have an idea for a tool? <a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Write on the support page</a>. Please leave out passwords and customer data, because the page is public.</p></div></div>
+<div class="wn"><h3>What is new in version 1.0</h3><ul><li><b>Dashboard</b> shows the whole org on one page.</li><li><b>Org Health</b> gives a score, findings with fixes and a storage forecast.</li><li><b>Exception Snapshot</b> explains Apex errors and checks a release for new ones.</li><li><b>Change Log</b> and <b>Change Tracker</b> now have their own pages, with captured changes and activity by category.</li><li><b>Field info</b> opens next to your query with types, help text and picklist values.</li><li><b>API names</b> now also appear on pages from managed packages and custom components, where the labels match.</li></ul></div>
+</div></section>
 <section class="soft" id="questions"><div class="w"><h2>Questions</h2>
 <details><summary>Is OrgPilot free?</summary><p>Yes. All the tools on this page are free.</p></details><details><summary>Do I need to give OrgPilot my Salesforce password?</summary><p>No. OrgPilot uses the Salesforce session you are already logged in with. The login vault is optional.</p></details><details><summary>Can it change my data?</summary><p>Only when you tell it to. In a production org, OrgPilot shows a red banner and asks you to type a confirmation before risky changes.</p></details><details><summary>What access do I need in Salesforce?</summary><p>OrgPilot works with your own permissions, so you see what your user is allowed to see. Many tools need API access, and some need administrator permissions.</p></details><details><summary>Can I try it without an org?</summary><p>Yes. OrgPilot has a built-in demo org with sample data.</p></details>
 <p>Something else? <a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Ask on the support page</a>.</p></div></section>
 <section class="end"><div class="w"><h2>Try it on your next Salesforce task</h2><p class="sub">Free, with nothing to set up in your org.</p><a class="btn" href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add to Chrome, free</a></div></section>
 </main>
-<footer><div class="w"><nav><a href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Chrome Web Store</a><a href="privacy-policy.html">Privacy policy</a><a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Support</a></nav>
+<footer><div class="w"><nav><a href="#about">About</a><a href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Chrome Web Store</a><a href="privacy-policy.html">Privacy policy</a><a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Support</a></nav>
 © 2026 Saurabh Samir. OrgPilot is not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc. The images show sample data.</div></footer>
 </body>
 </html>
