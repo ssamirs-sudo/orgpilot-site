@@ -4,62 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OrgPilot: admin and developer toolkit for Salesforce</title>
-<meta name="description" content="Free Chrome extension for Salesforce admins and developers: SOQL query, data export and import, org compare, debug logs and permissions.">
+<meta name="description" content="Free Chrome extension for Salesforce admins and developers: SOQL query, data export and import, org compare, org health, Apex errors, debug logs and permissions.">
 <link rel="canonical" href="https://ssamirs-sudo.github.io/orgpilot-site/">
 <link rel="icon" href="images/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ssamirs-sudo.github.io/orgpilot-site/">
 <meta property="og:title" content="OrgPilot: admin and developer toolkit for Salesforce">
-<meta property="og:description" content="Query, compare and debug your Salesforce orgs from one workspace.">
+<meta property="og:description" content="Query, compare, monitor and debug your Salesforce orgs from one workspace in Chrome.">
 <meta property="og:image" content="https://ssamirs-sudo.github.io/orgpilot-site/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OrgPilot", "applicationCategory": "DeveloperApplication", "operatingSystem": "Chrome", "url": "https://ssamirs-sudo.github.io/orgpilot-site/", "installUrl": "https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij", "image": "https://ssamirs-sudo.github.io/orgpilot-site/images/share.png", "description": "Free Chrome extension for Salesforce admins and developers.", "author": {"@type": "Person", "name": "Saurabh Samir"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <style>
-:root{--bg:#fff;--tx:#1d1d1f;--mut:#5f5f66;--line:#e3e3e8;--link:#0066cc}
-@media(prefers-color-scheme:dark){:root{--bg:#161617;--tx:#f5f5f7;--mut:#a1a1a6;--line:#333336;--link:#4aa3ff}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main,footer{max-width:1000px;margin:0 auto;padding:0 24px}
-a{color:var(--link)}
-.top{padding-top:72px}
-.logo{width:72px;height:72px;border-radius:16px}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.03em;margin:20px 0 16px;max-width:15em;text-wrap:balance}
-.lead{font-size:20px;color:var(--mut);max-width:36em;margin:0 0 12px}
-img.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
-section{padding-top:64px}
-h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
-section p{color:var(--mut);max-width:40em;margin:0 0 24px}
-footer{margin-top:72px;padding-top:24px;padding-bottom:56px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer nav{display:flex;gap:24px;margin-bottom:12px}
+:root{--bg:#fff;--soft:#f4f5fa;--tx:#15162b;--mut:#5a5e76;--line:#e2e4ee;--link:#2b50d6;--btn:#2b50d6;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10111d;--soft:#171929;--tx:#f1f2fa;--mut:#a5a9c2;--line:#2b2e45;--link:#8fa8ff;--btn:#3f63e8;--card:#1b1d30}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}a{color:var(--link)}img{max-width:100%;height:auto;display:block}
+.nav{position:sticky;top:0;z-index:5;background:#14143a;color:#fff}.nav .w{display:flex;align-items:center;gap:26px;height:64px}
+.nav a{color:#d5daf4;text-decoration:none;font-size:15px}.nav a:hover{color:#fff}.nav .br{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;margin-right:auto}.nav .br img{width:32px;border-radius:8px}
+.btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:12px}.btn:hover{filter:brightness(1.1)}
+.nav a.btn{padding:8px 16px;font-size:15px;color:#14143a;background:#fff;border-radius:10px}
+a:focus-visible,summary:focus-visible{outline:3px solid #6ea0ff;outline-offset:3px;border-radius:6px}
+.hero{background:radial-gradient(900px 520px at 88% -8%,#0fa3c4,transparent 68%),radial-gradient(900px 640px at 5% 100%,#4a3fd6,transparent 66%),linear-gradient(120deg,#14143a,#23246b);color:#fff;padding:76px 0 0;overflow:hidden}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.04em;margin:0 0 20px;max-width:13em;text-wrap:balance}
+.hero p{font-size:20px;line-height:1.5;color:#d3d9f6;max-width:35em;margin:0 0 28px}.hero .btn{background:#fff;color:#14143a}.hero .alt{color:#fff;margin-left:20px;font-weight:600}
+.hero small{display:block;margin-top:16px;color:#bcc5ec;font-size:14.5px}
+.hero .shot{margin-top:52px;border:0;border-radius:14px 14px 0 0;box-shadow:0 30px 90px #05051e;max-height:560px;object-fit:cover;object-position:top}
+.shot{width:100%;border:1px solid var(--line);border-radius:14px}
+section{padding:88px 0}section.soft{background:var(--soft)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}h3{font-size:25px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--mut);font-size:18.5px;max-width:38em;margin:0 0 36px}
+.two{display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:start}
+dl{margin:0}dt{font-weight:650}dd{margin:2px 0 16px;color:var(--mut);font-size:16px}
+.fr{display:grid;grid-template-columns:1fr 1.7fr;gap:52px;align-items:center;padding:44px 0}.fr p{color:var(--mut);margin:0}.fr:nth-child(odd) .shot{order:-1}.fr:nth-child(odd){grid-template-columns:1.7fr 1fr}
+.new{display:inline-block;background:#d9f3ea;color:#0a5b43;font-size:12.5px;font-weight:650;padding:2px 9px;border-radius:7px;line-height:1.5}
+.fr .new{margin-bottom:12px}
+.pops{display:grid;grid-template-columns:minmax(0,1fr) 300px 300px;gap:40px;align-items:start}.pops figure{margin:0}.pops img{border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px #1c1f4a22}figcaption{color:var(--mut);font-size:15px;margin-top:14px}
+ol{padding-left:22px;margin:0}ol li{margin:0 0 14px;padding-left:6px}
+.tg{columns:3;column-gap:44px}.tg div{break-inside:avoid;margin-bottom:32px}.tg h3{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}.tg ul{list-style:none;padding:0;margin:0}.tg li{margin-bottom:11px;line-height:1.4}.tg li span:not(.new){display:block;color:var(--mut);font-size:15px}.tg .new{font-size:11.5px;padding:0 7px;margin-left:6px}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{font-weight:620;cursor:pointer;font-size:18px}details p{margin:10px 0 0;color:var(--mut);max-width:42em}
+.end{text-align:center}.end .sub{margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mut);font-size:14.5px}footer nav{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:12px}
+@media(max-width:900px){.nav a:not(.br):not(.btn){display:none}.two,.fr,.fr:nth-child(odd),.pops{grid-template-columns:1fr;gap:26px}.fr:nth-child(odd) .shot{order:0}.fr{padding:30px 0}.pops figure{max-width:340px}.tg{columns:1}section{padding:60px 0}.hero{padding-top:48px}}
+@media(max-width:480px){.hero .alt{display:block;margin:18px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-<div class="top">
-<img class="logo" src="images/logo.png" alt="OrgPilot logo">
+<header class="nav"><div class="w"><a class="br" href="#top"><img src="images/logo.png" width="32" height="32" alt="">OrgPilot</a><a href="#side-bar">Side bar</a><a href="#logins">Logins</a><a href="#features">Features</a><a href="#tools">All tools</a><a href="#questions">Questions</a><a class="btn" href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add to Chrome</a></div></header>
+<main id="top">
+<div class="hero"><div class="w">
 <h1>One workspace for all your Salesforce orgs</h1>
-<p class="lead">OrgPilot is a free Chrome extension for Salesforce admins and developers. Query data, compare orgs, explain access and read debug logs without jumping between setup pages.</p>
-<p class="lead">Coming soon to the Chrome Web Store.</p>
-</div>
-<section>
-<h2>Query, export and import data</h2>
-<p>Write SOQL with autocomplete, edit records in the results, and export to Excel, CSV or JSON. Imports are checked first, backed up, and can be undone.</p>
-<img class="shot" src="images/query.png" width="1280" height="800" alt="A SOQL query and its results table in OrgPilot">
-</section>
-<section>
-<h2>Compare orgs before you deploy</h2>
-<p>See what differs between two orgs, what is missing in the target and what a deployment would overwrite, then build package.xml.</p>
-<img class="shot" src="images/org-compare.png" width="1280" height="800" loading="lazy" alt="Org Compare showing deployment risks between two orgs">
-</section>
-<section>
-<h2>See everything about a record</h2>
-<p>Record X-Ray shows every field, the change history, related records, automation and access.</p>
-<img class="shot" src="images/record-xray.png" width="1280" height="800" loading="lazy" alt="Record X-Ray showing the fields and history of an account">
-</section>
-<section>
-<h2>Your data stays with you</h2>
-<p>OrgPilot has no server, no analytics and no ads. Your data goes only to your own Salesforce org, and settings and history stay in your browser. Read the <a href="privacy-policy.html">privacy policy</a>.</p>
-</section>
+<p>OrgPilot is a free Chrome extension for admins and developers. Query data, compare orgs, check org health, explain Apex errors and read debug logs without jumping between setup pages.</p>
+<a class="btn" href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add to Chrome, free</a><a class="alt" href="#features">See what it does</a>
+<small>Features marked “New in 1.0” arrive with the next Chrome Web Store update.</small>
+<img class="shot" src="images/dash.webp" width="1600" height="1000" alt="The OrgPilot dashboard with org health, setup changes, Apex errors, jobs and limits">
+</div></div>
+<section id="side-bar"><div class="w">
+<h2>A side bar on every Salesforce page</h2>
+<p class="sub">Move the pointer to the left edge of a Salesforce page and the side bar slides out. Pin it to keep it open, or drag it up and down.</p>
+<div class="two"><div><img class="shot" src="images/side-data.webp" width="1440" height="1208" alt="The OrgPilot side bar open on an account page, showing every field of the record" loading="lazy"></div>
+<dl><dt>Search and commands</dt><dd>Jump to any setup page, object, record or user. Shortcut: Alt+Shift+K.</dd><dt>Show all data</dt><dd>Every field of the record, with its API name. Edit it there too.</dd><dt>Log in as a user</dt><dd>Find someone and log in as them, if your org allows it.</dd><dt>Export and import</dt><dd>Export this record, its related lists or any object, or load a file.</dd><dt>Record X-Ray</dt><dd>The full record in Chrome’s side panel. Shortcut: Alt+Shift+X.</dd><dt>Setup, debug logs and limits</dt><dd>One click from the page you are on.</dd><dt>Show API names</dt><dd>Puts the API name next to each field label. Click one to copy it.</dd></dl></div>
+</div></section>
+<section class="soft" id="logins"><div class="w">
+<h2>Open any org, already signed in</h2>
+<p class="sub">Click the OrgPilot icon in the Chrome toolbar for this org’s tools, your other open orgs and your saved logins.</p>
+<div class="pops"><div><h3>How the login vault works</h3><ol><li>Create the vault once and choose a master password.</li><li>Add your production, sandbox and developer logins.</li><li>Click <b>Unlock</b> in the popup and enter your master password.</li><li>Pick a login. It opens in a new tab, a new window or incognito, and signs you in.</li></ol>
+<p style="color:var(--mut)">The vault is optional. It is encrypted with AES-256 on your computer, locks itself when you stop using it, and fills passwords only on the Salesforce login page you open.</p></div>
+<figure><img class="" src="images/popup-locked.webp" width="800" height="1292" alt="The OrgPilot popup with the vault locked and an Unlock button" loading="lazy"><figcaption>Locked: click Unlock to sign in to your vault.</figcaption></figure>
+<figure><img class="" src="images/popup-open.webp" width="800" height="1636" alt="The OrgPilot popup with four saved logins" loading="lazy"><figcaption>Unlocked: open any saved login in one click.</figcaption></figure></div>
+</div></section>
+<section id="features"><div class="w">
+<h2>What you can do with it</h2>
+<div><article class="fr"><div><h3>Query and export any data</h3><p>Write SOQL or SOSL with autocomplete, keep queries in tabs, and edit records right in the results. Save to Excel, CSV or JSON. Field info lists every field of the object with its type, help text and picklist values.</p></div><img class="shot" src="images/query.webp" width="1600" height="1000" alt="A SOQL query and its results in Data Export" loading="lazy"></article><article class="fr"><div><span class="new">New in 1.0</span><br><h3>Understand every error you see</h3><p>Exception Snapshot groups errors from failed Apex jobs, failed tests and your own error log object. Each issue says what it means, how to fix it step by step, and what the code could look like.</p></div><img class="shot" src="images/exc.webp" width="1600" height="1000" alt="An Apex error explained, with the cause, the fix and the stack trace" loading="lazy"></article><article class="fr"><div><span class="new">New in 1.0</span><br><h3>Know what needs attention</h3><p>Org Health scores your org from 0 to 100. It checks limits, licences, storage, jobs and inactive users, and tells you what to do about each finding.</p></div><img class="shot" src="images/health.webp" width="1600" height="1000" alt="Org Health with a score of 60 and the findings to fix first" loading="lazy"></article><article class="fr"><div><h3>Compare orgs before you deploy</h3><p>See what differs between two orgs, what is missing in the target and what a deployment would overwrite. Then build the package.xml.</p></div><img class="shot" src="images/orgcmp.webp" width="1600" height="1000" alt="Org Compare listing deployment risks between two orgs" loading="lazy"></article><article class="fr"><div><span class="new">New in 1.0</span><br><h3>See who changed what</h3><p>Change Log keeps your setup changes, scored by risk. Change Tracker saves versions of Apex, flows, validation rules and labels, so you can open the before and after side by side.</p></div><img class="shot" src="images/tracker.webp" width="1600" height="1000" alt="Change Tracker with captured changes to a flow" loading="lazy"></article><article class="fr"><div><h3>Open up any record</h3><p>Record X-Ray shows every field, including empty ones and those not on the page layout, with the change history, related records, automation and access.</p></div><img class="shot" src="images/xray.webp" width="1600" height="1000" alt="Record X-Ray showing the fields and history of an account" loading="lazy"></article><article class="fr"><div><h3>Explain who can do what</h3><p>Find out why a user can or cannot see something. Compare profiles, permission sets and users, and see who holds risky permissions.</p></div><img class="shot" src="images/perms.webp" width="1600" height="1000" alt="Permission Studio showing who can read and edit accounts" loading="lazy"></article></div>
+</div></section>
+<section class="soft" id="tools"><div class="w">
+<h2>All 24 tools</h2>
+<p class="sub">They share one menu, one search and one org switcher.</p>
+<div class="tg"><div><h3>Overview</h3><ul><li><b>Dashboard</b><span class="new">New in 1.0</span><span>Health, changes, errors, jobs and limits on one page</span></li><li><b>Org Health</b><span class="new">New in 1.0</span><span>A score, the findings and a fix for each</span></li></ul></div><div><h3>Data</h3><ul><li><b>Record X-Ray</b><span>Everything about one record</span></li><li><b>Data Export</b><span>SOQL and SOSL to Excel, CSV or JSON</span></li><li><b>Data Studio</b><span>Insert, update, upsert and delete, with a backup and undo</span></li><li><b>REST Explorer</b><span>Call the API with templates and history</span></li><li><b>Objects</b><span>Browse objects, fields and relationships</span></li><li><b>Data Dictionary</b><span>Document fields in Excel, Word or Markdown</span></li></ul></div><div><h3>Security</h3><ul><li><b>User 360</b><span>Freeze, unlock and reset users, or compare two</span></li><li><b>Access Explainer</b><span>Why a user can or cannot see something</span></li><li><b>Permission Studio</b><span>Compare profiles and permission sets</span></li><li><b>Automation Map</b><span>What runs when a record is saved</span></li></ul></div><div><h3>Monitor</h3><ul><li><b>Change Log</b><span class="new">New in 1.0</span><span>Setup changes, scored by risk</span></li><li><b>Change Tracker</b><span class="new">New in 1.0</span><span>Before and after of code and config</span></li><li><b>Exception Snapshot</b><span class="new">New in 1.0</span><span>Apex errors with the cause and the fix</span></li><li><b>Async Job Center</b><span>Batch, queueable and scheduled jobs</span></li><li><b>Debug Logs</b><span>Trace a user and read logs in plain language</span></li><li><b>Test Center</b><span>Run Apex tests and see line coverage</span></li><li><b>Limits</b><span>What is left of your org limits today</span></li></ul></div><div><h3>Release</h3><ul><li><b>Change Intelligence</b><span>Deployments, release notes and sandbox changes</span></li><li><b>Org Compare</b><span>Two orgs side by side, and package.xml</span></li></ul></div><div><h3>Library and admin</h3><ul><li><b>Library</b><span>Saved SOQL and Apex snippets</span></li><li><b>Logins</b><span>An encrypted vault for your Salesforce logins</span></li><li><b>Orgs</b><span>A name and colour for each org</span></li></ul></div></div>
+</div></section>
+<section><div class="w two">
+<div><h2>Your data stays with you</h2><p class="sub" style="margin:0">OrgPilot has no server, no analytics and no ads. Your data goes only to your own Salesforce org, and settings, history and backups stay in your browser. You see how your data is used and agree before anything starts. Read the <a href="privacy-policy.html">privacy policy</a>.</p></div>
+<div><h2>Get started</h2><ol><li><a href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add OrgPilot to Chrome</a>.</li><li>Read the data notice and agree.</li><li>Log in to a Salesforce org, or explore the built-in demo org.</li><li>Press Alt+Shift+O to open the workspace.</li></ol></div>
+</div></section>
+<section class="soft" id="questions"><div class="w"><h2>Questions</h2>
+<details><summary>Is OrgPilot free?</summary><p>Yes. All the tools on this page are free.</p></details><details><summary>Do I need to give OrgPilot my Salesforce password?</summary><p>No. OrgPilot uses the Salesforce session you are already logged in with. The login vault is optional.</p></details><details><summary>Can it change my data?</summary><p>Only when you tell it to. In a production org, OrgPilot shows a red banner and asks you to type a confirmation before risky changes.</p></details><details><summary>What access do I need in Salesforce?</summary><p>OrgPilot works with your own permissions, so you see what your user is allowed to see. Many tools need API access, and some need administrator permissions.</p></details><details><summary>Can I try it without an org?</summary><p>Yes. OrgPilot has a built-in demo org with sample data.</p></details>
+<p>Something else? <a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Ask on the support page</a>.</p></div></section>
+<section class="end"><div class="w"><h2>Try it on your next Salesforce task</h2><p class="sub">Free, with nothing to set up in your org.</p><a class="btn" href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Add to Chrome, free</a></div></section>
 </main>
-<footer>
-<nav><a href="privacy-policy.html">Privacy policy</a><a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Support</a></nav>
-© 2026 Saurabh Samir. OrgPilot is not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.
-</footer>
+<footer><div class="w"><nav><a href="https://chromewebstore.google.com/detail/baanpeigfpejinlickngcbdflncojhij">Chrome Web Store</a><a href="privacy-policy.html">Privacy policy</a><a href="https://github.com/ssamirs-sudo/orgpilot-site/issues">Support</a></nav>
+© 2026 Saurabh Samir. OrgPilot is not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc. The images show sample data.</div></footer>
 </body>
 </html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ssamirs-sudo.github.io/orgpilot-site/sitemap.xml
